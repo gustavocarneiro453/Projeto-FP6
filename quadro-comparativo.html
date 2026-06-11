@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadro Comparativo Antes/Depois — Redesenho Renner LGPD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f2f2f2; color: #1a1a1a; }
+    .page-header {
+      background: #E30613; color: white;
+      padding: 36px 60px;
+    }
+    .page-header h1 { font-size: 28px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; }
+    .page-header p { font-size: 14px; opacity: .85; }
+    .page-header .badge {
+      display: inline-block; background: rgba(255,255,255,.2);
+      padding: 3px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      margin-top: 10px;
+    }
+    .content { max-width: 1400px; margin: 0 auto; padding: 32px 40px; }
+    /* SUMMARY TABLE */
+    .summary-table {
+      width: 100%; border-collapse: collapse; margin-bottom: 40px;
+      background: white; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .summary-table th {
+      background: #1a1a1a; color: white; padding: 13px 18px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      text-align: left;
+    }
+    .summary-table td { padding: 12px 18px; border-bottom: 1px solid #e8e8e8; font-size: 13px; vertical-align: middle; }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table tr:hover td { background: #fafafa; }
+    .badge-fix { background: #f0fdf4; color: #14532d; border: 1px solid #22c55e; border-radius: 12px; padding: 2px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-art { background: #eff6ff; color: #1e40af; border: 1px solid #3b82f6; border-radius: 12px; padding: 2px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    /* COMPARISON BLOCKS */
+    .compare-block {
+      background: white; border-radius: 12px; margin-bottom: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07); overflow: hidden;
+    }
+    .compare-block-header {
+      background: #1a1a1a; color: white; padding: 16px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .compare-num {
+      width: 36px; height: 36px; background: #E30613; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+    .compare-title { font-size: 16px; font-weight: 700; }
+    .compare-subtitle { font-size: 12px; opacity: .7; margin-top: 2px; }
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+    .compare-col { padding: 22px 26px; }
+    .compare-col.before { border-right: 3px solid #E30613; }
+    .compare-col-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; padding-bottom: 10px;
+      border-bottom: 2px solid;
+    }
+    .compare-col.before .compare-col-label { color: #9b1c1c; border-color: #fca5a5; }
+    .compare-col.after .compare-col-label { color: #14532d; border-color: #22c55e; }
+    /* Screenshot placeholder */
+    .screenshot-placeholder {
+      background: #f5f5f5; border: 2px dashed #ccc; border-radius: 8px;
+      padding: 32px 20px; text-align: center; margin-bottom: 14px;
+      min-height: 180px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    .screenshot-placeholder.needs-user { border-color: #fca5a5; background: #fff0f1; }
+    .screenshot-placeholder svg { width: 32px; height: 32px; }
+    .screenshot-placeholder p { font-size: 12px; color: #666; max-width: 240px; line-height: 1.5; }
+    .screenshot-placeholder strong { color: #E30613; }
+    /* After link button */
+    .view-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E30613; color: white; padding: 8px 16px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 10px;
+      transition: background .15s;
+    }
+    .view-btn:hover { background: #c0000e; }
+    .view-btn svg { width: 13px; height: 13px; }
+    .problem-desc { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 12px; }
+    .problem-desc strong { color: #E30613; }
+    .impact-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 600;
+    }
+    .impact-tag.nonconf { background: #fff0f1; color: #9b1c1c; border: 1px solid #fca5a5; }
+    .impact-tag.partial { background: #fff7ed; color: #9a3412; border: 1px solid #f97316; }
+    .impact-tag.conf { background: #f0fdf4; color: #14532d; border: 1px solid #22c55e; }
+    .lgpd-ref {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px;
+      padding: 8px 12px; margin-top: 10px; font-size: 12px; color: #1e40af; line-height: 1.5;
+    }
+    /* FOOTER */
+    .page-footer {
+      background: #1a1a1a; color: #888; padding: 20px 60px;
+      font-size: 12px; text-align: center; margin-top: 40px;
+    }
+    .page-footer span { color: #E30613; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="page-header">
+  <h1>QUADRO COMPARATIVO — ANTES E DEPOIS</h1>
+  <p>Redesenho do Canal de Privacidade e Proteção de Dados — Lojas Renner S/A</p>
+  <p>Atividade 2 | Tópicos em Direito | 2026</p>
+  <div class="badge">5 pontos críticos identificados e corrigidos</div>
+</div>
+<div class="content">
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Ponto crítico</th>
+        <th>Diagnóstico original</th>
+        <th>Correção aplicada</th>
+        <th>Norma LGPD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Encontrabilidade do canal</td>
+        <td><span class="impact-tag nonconf">Não conforme</span></td>
+        <td><span class="badge-fix">Link no menu principal</span></td>
+        <td><span class="badge-art">Art. 6º, IV</span></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Direitos listados incompletamente</td>
+        <td><span class="impact-tag partial">Parcialmente conforme</span></td>
+        <td><span class="badge-fix">9 direitos explícitos no dropdown</span></td>
+        <td><span class="badge-art">Art. 18</span></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Opt-out mais difícil que opt-in</td>
+        <td><span class="impact-tag nonconf">Dark pattern</span></td>
+        <td><span class="badge-fix">Toggles com igual destaque</span></td>
+        <td><span class="badge-art">Art. 8º, §5º</span></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Coleta excessiva de dados a cada solicitação</td>
+        <td><span class="impact-tag nonconf">Não conforme</span></td>
+        <td><span class="badge-fix">Dados pré-preenchidos do cadastro</span></td>
+        <td><span class="badge-art">Art. 6º, III</span></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td>Atendente "Desconhecido" nas respostas</td>
+        <td><span class="impact-tag nonconf">Não conforme</span></td>
+        <td><span class="badge-fix">Nome, cargo e equipe identificados</span></td>
+        <td><span class="badge-art">Art. 6º, VI</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="compare-block">
+    <div class="compare-block-header">
+      <div class="compare-num">1</div>
+      <div>
+        <div class="compare-title">Encontrabilidade do canal de privacidade</div>
+        <div class="compare-subtitle">Art. 6º, IV da LGPD — Princípio do livre acesso</div>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          ANTES — Canal original
+        </div>
+        <p class="problem-desc">O único caminho para chegar à Central de Privacidade a partir da página inicial da Renner era descer até o <strong>rodapé</strong> e clicar em "Política de Privacidade". Não havia botão no menu principal nem destaque em nenhuma seção da página. Usuários sem conhecimento prévio dependiam de busca externa no Google.</p>
+        <span class="impact-tag nonconf">Não conforme — Art. 6º, IV da LGPD</span>
+        <div class="screenshot-placeholder needs-user">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#E30613" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do rodapé do site lojasrenner.com.br mostrando o link de privacidade oculto entre dezenas de outros links</p>
+        </div>
+        <div class="lgpd-ref">Art. 6º, IV — "garantia, aos titulares, de consulta facilitada e gratuita sobre a forma e a duração do tratamento"</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          DEPOIS — Protótipo redesenhado
+        </div>
+        <p class="problem-desc">O link <strong>"Privacidade e Dados"</strong> foi inserido diretamente no menu de navegação principal da homepage, com destaque visual em vermelho institucional e ícone de cadeado. Visível em todas as páginas do site, com o mesmo número de cliques que qualquer outra seção.</p>
+        <span class="impact-tag conf">Corrigido — acesso em 1 clique</span>
+        <div class="screenshot-placeholder" style="border-color:#22c55e; background:#f0fdf4;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do arquivo homepage-renner.html mostrando o link de privacidade no menu principal</p>
+        </div>
+        <a href="homepage-renner.html" target="_blank" class="view-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir no protótipo
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="compare-block">
+    <div class="compare-block-header">
+      <div class="compare-num">2</div>
+      <div>
+        <div class="compare-title">Listagem incompleta dos direitos do Art. 18</div>
+        <div class="compare-subtitle">Art. 18 da LGPD — Heurística 6 de Nielsen (Reconhecimento em vez de memorização)</div>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          ANTES — Canal original
+        </div>
+        <p class="problem-desc">O menu "Demais Petições" apresentava apenas <strong>6 opções</strong>, com direitos como portabilidade, revogação do consentimento e oposição agrupados em uma categoria genérica "Outros direitos previstos na LGPD" — exigindo conhecimento jurídico prévio para localizá-los.</p>
+        <span class="impact-tag partial">Parcialmente conforme — Art. 18 da LGPD</span>
+        <div class="screenshot-placeholder needs-user">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#E30613" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do dropdown de "Demais Petições" do site original mostrando as 6 opções com "Outros direitos" genérico</p>
+        </div>
+        <div class="lgpd-ref">Art. 18 — O titular dos dados pessoais tem direito a obter do controlador, a qualquer momento e mediante requisição: I – confirmação; II – acesso; III – correção; IV – anonimização/bloqueio/eliminação; V – portabilidade; VI – informação sobre compartilhamento; VII – informação sobre não consentimento; VIII – revogação; IX – revisão de decisão automatizada.</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          DEPOIS — Protótipo redesenhado
+        </div>
+        <p class="problem-desc">Todos os <strong>9 direitos do Art. 18</strong> são listados explicitamente no dropdown, cada um com ícone visual e nome direto. Nenhum direito fica agrupado em categoria genérica. Os 4 direitos mais exercidos têm cards dedicados na tela principal.</p>
+        <span class="impact-tag conf">Corrigido — 9 direitos explícitos</span>
+        <div class="screenshot-placeholder" style="border-color:#22c55e; background:#f0fdf4;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do arquivo demais-peticoes.html com o dropdown aberto mostrando todos os 9 direitos</p>
+        </div>
+        <a href="demais-peticoes.html" target="_blank" class="view-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir no protótipo
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="compare-block">
+    <div class="compare-block-header">
+      <div class="compare-num">3</div>
+      <div>
+        <div class="compare-title">Assimetria entre opt-in e opt-out (revogação difícil)</div>
+        <div class="compare-subtitle">Art. 8º, §5º da LGPD — Dark pattern de interface</div>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          ANTES — Canal original
+        </div>
+        <p class="problem-desc">As opções de revogação de consentimento (opt-out) estavam alocadas em <strong>categorias genéricas de configuração</strong>, exigindo mais cliques e maior esforço cognitivo que o ato de consentir. A assimetria visual desincentivava o exercício do direito.</p>
+        <span class="impact-tag nonconf">Dark pattern — Art. 8º, §5º da LGPD</span>
+        <div class="screenshot-placeholder needs-user">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#E30613" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print mostrando onde estava a opção de revogação de consentimento no site original (difícil de encontrar)</p>
+        </div>
+        <div class="lgpd-ref">Art. 8º, §5º — "O consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, por procedimento gratuito e facilitado"</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          DEPOIS — Protótipo redesenhado
+        </div>
+        <p class="problem-desc">A tela de revogação tem card dedicado no dashboard principal. Todos os consentimentos são listados com <strong>toggles de igual destaque visual</strong> — opt-in e opt-out têm exatamente o mesmo tamanho, peso e acessibilidade.</p>
+        <span class="impact-tag conf">Corrigido — paridade visual total</span>
+        <div class="screenshot-placeholder" style="border-color:#22c55e; background:#f0fdf4;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do arquivo revogar-consentimento.html mostrando os toggles com destaque igual</p>
+        </div>
+        <a href="revogar-consentimento.html" target="_blank" class="view-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir no protótipo
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="compare-block">
+    <div class="compare-block-header">
+      <div class="compare-num">4</div>
+      <div>
+        <div class="compare-title">Coleta excessiva e repetida de dados a cada solicitação</div>
+        <div class="compare-subtitle">Art. 6º, III da LGPD — Princípio da necessidade</div>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          ANTES — Canal original
+        </div>
+        <p class="problem-desc">Para abrir qualquer chamado, o sistema exigia o preenchimento manual de <strong>CPF, nome completo, e-mail e telefone</strong> a cada nova interação — mesmo para usuários já logados. Isso burocratizava o fluxo, gerava fadiga e violava o princípio da minimização.</p>
+        <span class="impact-tag nonconf">Não conforme — Art. 6º, III da LGPD</span>
+        <div class="screenshot-placeholder needs-user">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#E30613" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do formulário original mostrando todos os campos em branco que o usuário precisava preencher manualmente</p>
+        </div>
+        <div class="lgpd-ref">Art. 6º, III — "limitação do tratamento ao mínimo necessário para a realização de suas finalidades"</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          DEPOIS — Protótipo redesenhado
+        </div>
+        <p class="problem-desc">Todos os formulários preenchem automaticamente os dados do usuário logado em <strong>campos somente leitura</strong>. O usuário não redigita nada — apenas seleciona o tipo de solicitação e descreve o pedido. A interface informa explicitamente que solicita apenas o mínimo necessário.</p>
+        <span class="impact-tag conf">Corrigido — pré-preenchimento automático</span>
+        <div class="screenshot-placeholder" style="border-color:#22c55e; background:#f0fdf4;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do arquivo demais-peticoes.html mostrando os dados pessoais pré-preenchidos em campos cinza (somente leitura)</p>
+        </div>
+        <a href="demais-peticoes.html" target="_blank" class="view-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir no protótipo
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="compare-block">
+    <div class="compare-block-header">
+      <div class="compare-num">5</div>
+      <div>
+        <div class="compare-title">Atendente identificado como "Desconhecido"</div>
+        <div class="compare-subtitle">Art. 6º, VI da LGPD — Princípio da transparência</div>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          ANTES — Canal original
+        </div>
+        <p class="problem-desc">As respostas das solicitações eram assinadas como <strong>"Atendente: Desconhecido"</strong>, impedindo o titular de saber quem estava acessando e processando seus dados pessoais — violação dupla dos princípios de transparência e responsabilização.</p>
+        <span class="impact-tag nonconf">Não conforme — Art. 6º, VI e Art. 37 da LGPD</span>
+        <div class="screenshot-placeholder needs-user">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#E30613" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print da resposta original mostrando "Atendente: Desconhecido" no campo de assinatura</p>
+        </div>
+        <div class="lgpd-ref">Art. 6º, VI — "transparência: garantia, aos titulares, de informações claras, precisas e facilmente acessíveis sobre a realização do tratamento e os respectivos agentes de tratamento"</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-col-label">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          DEPOIS — Protótipo redesenhado
+        </div>
+        <p class="problem-desc">Cada resposta exibe <strong>nome completo, cargo e equipe</strong> do profissional responsável (ex.: "Mariana Souza — Analista de Privacidade • Privacidade e Proteção de Dados"), com distinção entre resposta inicial e final, e data/hora de cada atualização.</p>
+        <span class="impact-tag conf">Corrigido — identificação completa do agente</span>
+        <div class="screenshot-placeholder" style="border-color:#22c55e; background:#f0fdf4;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Inserir aqui:</strong> print do arquivo peticao-detalhe.html mostrando o card de resposta com nome, cargo e equipe do atendente</p>
+        </div>
+        <a href="peticao-detalhe.html" target="_blank" class="view-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir no protótipo
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-footer">
+  Grupo: Jorge Dias, Pedro Antônio, Bruno Mayer, João Marcelo, Caio Melo, Gustavo Carneiro, João Victor Nunes &nbsp;|&nbsp;
+  <span>Tópicos em Direito — LGPD</span> &nbsp;|&nbsp; Lojas Renner S/A &nbsp;|&nbsp; 2026
+</div>
+</body>
+</html>
+

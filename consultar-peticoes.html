@@ -1,0 +1,1171 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultar Petições — Central de Privacidade Renner</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ===========================
+   DESIGN SYSTEM — RENNER
+   Central de Privacidade
+   =========================== */
+
+:root {
+  --red:            #E30613;
+  --red-hover:      #c0000e;
+  --red-light:      #fff0f1;
+  --black:          #111111;
+  --text-primary:   #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted:     #999999;
+  --bg-page:        #f2f2f2;
+  --bg-white:       #ffffff;
+  --bg-light:       #f9f9f9;
+  --border:         #e0e0e0;
+  --border-focus:   #bbbbbb;
+  --hero-bg:        #6e6e6e;
+
+  /* Status */
+  --s-wait-text:  #92400e;
+  --s-wait-bg:    #fffbeb;
+  --s-wait-bord:  #f59e0b;
+  --s-prog-text:  #1e40af;
+  --s-prog-bg:    #eff6ff;
+  --s-prog-bord:  #3b82f6;
+  --s-done-text:  #14532d;
+  --s-done-bg:    #f0fdf4;
+  --s-done-bord:  #22c55e;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.07);
+  --shadow-md:  0 4px 14px rgba(0,0,0,.09);
+  --shadow-lg:  0 8px 28px rgba(0,0,0,.12);
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea, button { font-family: inherit; }
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+
+/* === LAYOUT === */
+.page-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { flex: 1; }
+
+/* === TOP BAR === */
+.top-bar {
+  background: var(--black);
+  color: #fff;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.top-bar-link {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity .2s;
+}
+.top-bar-link:hover { opacity: .75; }
+.top-bar-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* === MAIN HEADER === */
+.main-header {
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+
+/* LOGO */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--red);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-icon svg { width: 22px; height: 22px; }
+.logo-wordmark {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: 3.5px;
+  line-height: 1;
+}
+
+/* USER AREA */
+.header-user {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 14px;
+}
+.user-greeting {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 500; color: var(--text-primary);
+}
+.user-greeting svg { color: var(--text-secondary); width: 16px; height: 16px; }
+.h-divider { width: 1px; height: 18px; background: var(--border); }
+.btn-logout {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--red); font-weight: 600; font-size: 14px;
+  transition: opacity .2s;
+}
+.btn-logout:hover { opacity: .7; }
+.btn-logout svg { width: 15px; height: 15px; }
+
+/* === PAGE HERO (gray) === */
+.page-hero {
+  background: linear-gradient(135deg, #747474 0%, #505050 100%);
+  color: #fff;
+  padding: 30px 40px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.page-hero-icon {
+  width: 68px; height: 68px;
+  background: rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.page-hero-icon svg { width: 34px; height: 34px; }
+.page-hero-title {
+  font-size: 26px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.page-hero-sub {
+  font-size: 14px; opacity: .88; line-height: 1.6;
+  max-width: 700px;
+}
+
+/* === BREADCRUMB === */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px 40px;
+  font-size: 13px; color: var(--text-secondary);
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb a { color: var(--text-secondary); transition: color .15s; }
+.breadcrumb a:hover { color: var(--red); }
+.breadcrumb svg { width: 14px; height: 14px; color: var(--text-muted); }
+.breadcrumb-sep { color: var(--text-muted); }
+.breadcrumb-cur { color: var(--text-primary); font-weight: 500; }
+
+/* === CONTENT AREA === */
+.content-area { padding: 28px 40px; max-width: 1300px; margin: 0 auto; width: 100%; }
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 22px; border-radius: var(--r-sm);
+  border: 1px solid transparent; transition: all .18s; cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-primary { background: var(--red); color: #fff; border-color: var(--red); }
+.btn-primary:hover { background: var(--red-hover); border-color: var(--red-hover); }
+.btn-secondary { background: var(--bg-white); color: var(--text-primary); border-color: var(--border); }
+.btn-secondary:hover { background: var(--bg-light); border-color: var(--border-focus); }
+.btn-dark { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+.btn-dark:hover { background: #333; }
+.btn-outline-red { background: transparent; color: var(--red); border-color: var(--red); }
+.btn-outline-red:hover { background: var(--red-light); }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-lg { padding: 13px 28px; font-size: 15px; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* === CARDS === */
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.card-body { padding: 22px 24px; }
+.card-header-bar {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-header-bar svg { color: var(--red); width: 17px; height: 17px; }
+
+/* Feature card (dashboard) */
+.feature-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.feature-card-icon {
+  width: 42px; height: 42px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+}
+.feature-card-icon svg { width: 22px; height: 22px; }
+.feature-card-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.feature-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; flex: 1; }
+
+/* === GUARANTEE STRIP === */
+.guarantee-strip {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.guarantee-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 8px;
+}
+.guarantee-item + .guarantee-item {
+  border-left: 1px solid var(--border);
+}
+.guarantee-icon { color: var(--text-secondary); flex-shrink: 0; }
+.guarantee-icon svg { width: 32px; height: 32px; }
+.guarantee-label { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+.guarantee-sub { font-size: 12px; color: var(--text-secondary); }
+
+/* === INFO BOX (bottom of dashboard) === */
+.info-box {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+}
+.info-box-title {
+  font-size: 15px; font-weight: 600; color: var(--text-primary);
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 12px;
+}
+.info-box-title svg { color: var(--red); width: 18px; height: 18px; }
+
+/* === BADGES === */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge svg { width: 12px; height: 12px; }
+.badge-wait { background: var(--s-wait-bg); color: var(--s-wait-text); border-color: var(--s-wait-bord); }
+.badge-prog { background: var(--s-prog-bg); color: var(--s-prog-text); border-color: var(--s-prog-bord); }
+.badge-done { background: var(--s-done-bg); color: var(--s-done-text); border-color: var(--s-done-bord); }
+
+/* === FORMS === */
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--text-primary); margin-bottom: 6px;
+}
+.form-label .req { color: var(--red); margin-left: 2px; }
+.input-wrap { position: relative; }
+.input-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); width: 16px; height: 16px; pointer-events: none;
+}
+.form-input {
+  width: 100%; height: 44px;
+  padding: 0 12px 0 40px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text-primary); background: var(--bg-white);
+  transition: border-color .18s;
+}
+.form-input.no-icon { padding-left: 12px; }
+.form-input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227,6,19,.08); }
+.form-input[readonly], .form-input.prefilled {
+  background: var(--bg-light); color: var(--text-secondary); cursor: default;
+}
+.form-select {
+  width: 100%; height: 44px;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text-primary); background: var(--bg-white);
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  transition: border-color .18s;
+}
+.form-select:focus { outline: none; border-color: var(--red); }
+.form-textarea {
+  width: 100%; padding: 11px 13px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text-primary);
+  resize: vertical; min-height: 120px; line-height: 1.55;
+  transition: border-color .18s;
+}
+.form-textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227,6,19,.08); }
+.char-count { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 3px; }
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* Custom select (dropdown with icons) */
+.csel { position: relative; user-select: none; }
+.csel-trigger {
+  width: 100%; height: 44px; padding: 0 40px 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text-secondary); background: var(--bg-white);
+  display: flex; align-items: center; cursor: pointer; transition: border-color .18s;
+}
+.csel-trigger.open { border-color: var(--red); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.csel-arr {
+  position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--text-secondary); transition: transform .2s;
+}
+.csel-arr svg { width: 16px; height: 16px; }
+.csel-trigger.open + .csel-arr { transform: translateY(-50%) rotate(180deg); }
+.csel-trigger.open + .csel-arr svg { color: var(--red); }
+.csel-drop {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--bg-white); border: 1px solid var(--red); border-top: none;
+  border-bottom-left-radius: var(--r-sm); border-bottom-right-radius: var(--r-sm);
+  z-index: 200; display: none; max-height: 320px; overflow-y: auto;
+  box-shadow: var(--shadow-md);
+}
+.csel-drop.open { display: block; }
+.csel-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; font-size: 13.5px; color: var(--text-primary);
+  cursor: pointer; transition: background .12s;
+  border-bottom: 1px solid var(--border);
+}
+.csel-opt:last-child { border-bottom: none; }
+.csel-opt:hover { background: var(--bg-light); }
+.csel-opt.chosen { background: var(--red-light); color: var(--red); font-weight: 600; }
+.csel-opt svg { width: 18px; height: 18px; color: var(--text-secondary); flex-shrink: 0; }
+.csel-opt.chosen svg { color: var(--red); }
+
+/* File upload */
+.file-drop {
+  border: 2px dashed var(--border); border-radius: var(--r-md);
+  padding: 28px 20px; text-align: center; cursor: pointer;
+  transition: border-color .18s, background .18s;
+}
+.file-drop:hover { border-color: var(--red); background: var(--red-light); }
+.file-drop-icon { width: 40px; height: 40px; margin: 0 auto 10px; color: var(--text-muted); }
+.file-drop-icon svg { width: 40px; height: 40px; }
+.file-drop-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.file-drop-sub { font-size: 12px; color: var(--text-secondary); }
+
+/* Privacy notice row */
+.privacy-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; background: var(--bg-light);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+  margin: 16px 0;
+}
+.privacy-row svg { width: 26px; height: 26px; color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+.privacy-row a { color: var(--red); font-weight: 500; }
+
+/* Captcha mock */
+.captcha-wrap {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--bg-light); width: fit-content;
+}
+.captcha-check {
+  width: 22px; height: 22px; border: 2px solid #b0b0b0;
+  border-radius: var(--r-sm); background: white; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .15s;
+}
+.captcha-check:hover { border-color: #4a90e2; }
+.captcha-check.checked { background: #4a90e2; border-color: #4a90e2; }
+.captcha-check.checked svg { display: block !important; }
+.captcha-label { font-size: 14px; color: var(--text-primary); }
+.captcha-brand { font-size: 9px; color: var(--text-muted); text-align: center; line-height: 1.4; margin-left: auto; }
+
+/* === ALERTS === */
+.alert {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 13px 15px; border-radius: var(--r-sm);
+  font-size: 14px; line-height: 1.55;
+}
+.alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.alert-success { background: var(--s-done-bg); color: var(--s-done-text); border: 1px solid #bbf7d0; }
+.alert-warning { background: var(--s-wait-bg); color: var(--s-wait-text); border: 1px solid #fde68a; }
+.alert-neutral { background: var(--bg-light); color: var(--text-secondary); border: 1px solid var(--border); }
+.alert-red { background: #fff0f1; color: #9b1c1c; border: 1px solid #fca5a5; }
+.alert a { font-weight: 600; text-decoration: underline; }
+
+/* === TABLE === */
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table thead th {
+  text-align: left; padding: 12px 16px;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-secondary); text-transform: uppercase; letter-spacing: .6px;
+  border-bottom: 2px solid var(--border); background: var(--bg-light);
+  white-space: nowrap;
+}
+.data-table thead th.sortable { cursor: pointer; }
+.data-table thead th.sortable:hover { color: var(--red); }
+.data-table tbody td {
+  padding: 15px 16px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: var(--bg-light); }
+.proto-num { font-family: 'Courier New', monospace; font-weight: 600; font-size: 13px; }
+.table-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Search filters bar */
+.filters-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+.search-wrap { position: relative; flex: 1; min-width: 180px; }
+.search-wrap svg {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--text-muted); pointer-events: none;
+}
+.search-inp {
+  width: 100%; height: 40px; padding: 0 12px 0 36px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; background: var(--bg-white);
+}
+.search-inp:focus { outline: none; border-color: var(--red); }
+.filter-sel {
+  height: 40px; padding: 0 32px 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; background: var(--bg-white); appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.filter-sel:focus { outline: none; border-color: var(--red); }
+
+/* Pagination */
+.pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; font-size: 13px; color: var(--text-secondary);
+}
+.pagination-pages { display: flex; align-items: center; gap: 4px; }
+.pg-btn {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--bg-white); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s;
+}
+.pg-btn:hover { border-color: var(--red); color: var(--red); }
+.pg-btn.active { background: var(--red); color: white; border-color: var(--red); }
+.pg-btn.disabled { opacity: .4; pointer-events: none; }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 18px 22px;
+  display: flex; align-items: center; gap: 16px;
+}
+.stat-icon {
+  width: 48px; height: 48px; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.stat-icon svg { width: 24px; height: 24px; }
+.stat-icon.orange { background: #fff7ed; color: #ea580c; }
+.stat-icon.blue { background: #eff6ff; color: #2563eb; }
+.stat-icon.green { background: var(--s-done-bg); color: var(--s-done-text); }
+.stat-num { font-size: 30px; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.stat-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.stat-sub { font-size: 12px; color: var(--text-muted); }
+
+/* === TWO-COL LAYOUT === */
+.two-col { display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start; }
+
+/* Sidebar cards */
+.side-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); overflow: hidden; margin-bottom: 16px;
+}
+.side-card:last-child { margin-bottom: 0; }
+.side-card-head {
+  padding: 13px 18px; background: var(--bg-light);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.side-card-head svg { color: var(--red); width: 16px; height: 16px; }
+.side-card-body { padding: 16px 18px; }
+.side-card-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+/* Action list */
+.action-list li { border-bottom: 1px solid var(--border); }
+.action-list li:last-child { border-bottom: none; }
+.action-lnk {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 0; cursor: pointer;
+}
+.action-lnk:hover .action-lnk-title { color: var(--red); }
+.action-lnk:hover .action-lnk-arr { transform: translateX(3px); }
+.action-lnk-icon { color: var(--red); flex-shrink: 0; }
+.action-lnk-icon svg { width: 18px; height: 18px; }
+.action-lnk-body { flex: 1; }
+.action-lnk-title { font-size: 14px; font-weight: 600; transition: color .15s; }
+.action-lnk-sub { font-size: 12px; color: var(--text-secondary); }
+.action-lnk-arr { color: var(--text-muted); transition: transform .15s; }
+.action-lnk-arr svg { width: 15px; height: 15px; }
+
+/* Steps list */
+.steps-list { list-style: none; counter-reset: steps; }
+.steps-list li {
+  counter-increment: steps;
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+}
+.steps-list li:last-child { margin-bottom: 0; }
+.steps-list li::before {
+  content: counter(steps);
+  width: 22px; height: 22px; flex-shrink: 0;
+  background: var(--red); color: white;
+  border-radius: 50%; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+
+/* === TIMELINE === */
+.timeline { position: relative; }
+.tl-item { display: flex; gap: 14px; padding-bottom: 22px; position: relative; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ''; position: absolute; left: 12px; top: 26px; bottom: 0;
+  width: 2px; background: var(--border);
+}
+.tl-item:last-child::before { display: none; }
+.tl-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; z-index: 1;
+}
+.tl-dot svg { width: 13px; height: 13px; }
+.tl-dot.done { background: var(--s-done-bg); border: 2px solid var(--s-done-bord); color: var(--s-done-text); }
+.tl-dot.active { background: var(--s-prog-bg); border: 2px solid var(--s-prog-bord); color: var(--s-prog-text); }
+.tl-dot.pending { background: var(--bg-light); border: 2px solid var(--border); }
+.tl-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.tl-time { font-size: 11px; color: var(--text-muted); margin: 2px 0; }
+.tl-desc { font-size: 13px; color: var(--text-secondary); }
+.tl-link { font-size: 12px; font-weight: 500; color: var(--red); cursor: pointer; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px; }
+.tl-link svg { width: 12px; height: 12px; }
+
+/* Petition detail */
+.petition-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.petition-h1 {
+  font-size: 20px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+}
+.petition-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-bottom: 20px; }
+.detail-lbl {
+  font-size: 11px; color: var(--text-muted); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px;
+  display: flex; align-items: center; gap: 5px; margin-bottom: 3px;
+}
+.detail-lbl svg { width: 12px; height: 12px; }
+.detail-val { font-size: 14px; font-weight: 500; }
+
+/* Agent card */
+.agent-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); margin-bottom: 16px; overflow: hidden;
+}
+.agent-card-head {
+  padding: 13px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border); background: var(--bg-light);
+}
+.agent-info { display: flex; align-items: center; gap: 11px; }
+.agent-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--border); border: 2px solid var(--bg-white);
+  display: flex; align-items: center; justify-content: center; color: var(--text-secondary);
+}
+.agent-avatar svg { width: 18px; height: 18px; }
+.agent-name { font-size: 14px; font-weight: 600; }
+.agent-role { font-size: 12px; color: var(--text-muted); }
+.agent-card-body { padding: 16px 18px; }
+.agent-msg { font-size: 14px; color: var(--text-primary); line-height: 1.65; }
+.agent-data-box {
+  background: var(--bg-light); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 11px 14px;
+  font-size: 13px; margin: 12px 0;
+}
+.agent-data-box p { margin-bottom: 3px; }
+.agent-data-box p:last-child { margin-bottom: 0; }
+.rating-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.rating-lbl { font-size: 13px; color: var(--text-secondary); }
+.rating-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; background: white;
+}
+.rating-btn.yes { color: var(--s-done-text); border-color: var(--s-done-bord); }
+.rating-btn.yes:hover { background: var(--s-done-bg); }
+.rating-btn.no { color: var(--red); border-color: var(--red); }
+.rating-btn.no:hover { background: var(--red-light); }
+.rating-btn svg { width: 13px; height: 13px; }
+
+/* Attachment */
+.attachment {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border: 1px solid var(--border);
+  border-radius: var(--r-sm); background: var(--bg-light); margin-bottom: 7px;
+}
+.attachment:last-child { margin-bottom: 0; }
+.attachment-ico { color: var(--red); }
+.attachment-ico svg { width: 20px; height: 20px; }
+.attachment-name { font-size: 13px; font-weight: 500; }
+.attachment-meta { font-size: 11px; color: var(--text-muted); }
+.attachment-dl { margin-left: auto; color: var(--text-muted); cursor: pointer; }
+.attachment-dl:hover { color: var(--red); }
+.attachment-dl svg { width: 16px; height: 16px; }
+
+/* Data display (extrato) */
+.data-section { margin-bottom: 28px; }
+.data-section:last-child { margin-bottom: 0; }
+.data-section-title {
+  font-size: 15px; font-weight: 600; color: var(--red);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.data-section-title svg { width: 17px; height: 17px; }
+.data-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.data-field-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; margin-bottom: 3px; }
+.data-field-val { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.data-field-val.empty { color: var(--text-muted); font-weight: 400; font-style: italic; }
+
+/* FAQ */
+.faq-hero {
+  background: linear-gradient(135deg, #6a6a6a 0%, #474747 100%);
+  color: #fff; padding: 36px 40px;
+}
+.faq-hero h1 { font-size: 26px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+.faq-hero p { font-size: 14px; opacity: .88; margin-bottom: 18px; }
+.faq-search-wrap { position: relative; max-width: 560px; }
+.faq-search-inp {
+  width: 100%; height: 50px; padding: 0 16px 0 48px;
+  border-radius: var(--r-md); border: none;
+  font-size: 15px; color: var(--text-primary);
+}
+.faq-search-inp:focus { outline: none; }
+.faq-search-wrap svg {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; color: var(--text-muted);
+}
+.faq-hint { font-size: 12px; opacity: .75; margin-top: 8px; }
+.faq-tabs {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 40px; background: var(--bg-white);
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.faq-tab {
+  padding: 5px 16px; border: 1px solid var(--border); border-radius: 20px;
+  font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all .15s;
+}
+.faq-tab:hover { border-color: var(--red); color: var(--red); }
+.faq-tab.active { background: var(--red); color: white; border-color: var(--red); }
+.faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.faq-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); overflow: hidden; transition: box-shadow .2s;
+}
+.faq-card:hover { box-shadow: var(--shadow-md); }
+.faq-card-head {
+  padding: 18px; display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 10px; cursor: pointer;
+}
+.faq-icon-title { display: flex; align-items: flex-start; gap: 12px; }
+.faq-icon {
+  width: 38px; height: 38px; background: var(--red-light);
+  border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--red);
+}
+.faq-icon svg { width: 19px; height: 19px; }
+.faq-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+.faq-chevron { color: var(--text-muted); flex-shrink: 0; transition: transform .2s; }
+.faq-chevron svg { width: 17px; height: 17px; }
+.faq-card.open .faq-chevron { transform: rotate(180deg); }
+.faq-body {
+  overflow: hidden; max-height: 0; transition: max-height .3s ease, padding .3s;
+  padding: 0 18px;
+}
+.faq-card.open .faq-body { max-height: 350px; padding: 0 18px 18px; }
+.faq-body-inner { border-top: 1px solid var(--border); padding-top: 13px; }
+.faq-body-text { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+.faq-body-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--red); margin-top: 10px; transition: gap .15s;
+}
+.faq-body-link:hover { gap: 10px; }
+.faq-body-link svg { width: 13px; height: 13px; }
+.faq-cta {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 18px 24px; margin-top: 22px;
+  display: flex; align-items: center; gap: 16px; justify-content: space-between;
+}
+.faq-cta-text p:first-child { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.faq-cta-text p:last-child { font-size: 13px; color: var(--text-secondary); }
+
+/* DPO card */
+.dpo-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 18px 22px;
+  display: flex; align-items: center; gap: 16px; margin-top: 22px;
+}
+.dpo-card-ico {
+  width: 44px; height: 44px; background: var(--red-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--red);
+}
+.dpo-card-ico svg { width: 22px; height: 22px; }
+.dpo-card-body { flex: 1; }
+.dpo-card-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.dpo-card-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 9px; }
+.dpo-email-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-size: 13px; color: var(--red); font-weight: 500;
+  background: var(--bg-light);
+}
+.dpo-email-btn svg { width: 13px; height: 13px; }
+.dpo-arr { color: var(--text-muted); }
+.dpo-arr svg { width: 20px; height: 20px; }
+
+/* === FOOTER === */
+.site-footer {
+  background: var(--bg-white);
+  border-top: 1px solid var(--border);
+  padding: 16px 40px;
+  text-align: center;
+  font-size: 13px; color: var(--text-muted);
+}
+.site-footer a { color: var(--text-secondary); }
+.site-footer a:hover { color: var(--red); }
+
+/* === LOGIN PAGE === */
+.login-page {
+  min-height: 100vh; background: var(--bg-page);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.login-card {
+  background: var(--bg-white); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 40px;
+  width: 100%; max-width: 420px; box-shadow: var(--shadow-lg);
+}
+.login-logo-wrap { text-align: center; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.login-tagline { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+.login-divider { height: 1px; background: var(--border); margin: 20px 0; }
+.eye-btn {
+  position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; padding: 4px; color: var(--text-muted); cursor: pointer;
+}
+.eye-btn:hover { color: var(--text-primary); }
+.eye-btn svg { width: 17px; height: 17px; }
+.login-forgot { font-size: 13px; color: var(--red); font-weight: 500; }
+.login-forgot:hover { text-decoration: underline; }
+
+/* How it works list */
+.how-list { list-style: none; }
+.how-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text-secondary);
+  padding: 5px 0; line-height: 1.55;
+}
+.how-list li svg { width: 15px; height: 15px; color: var(--s-done-text); flex-shrink: 0; margin-top: 2px; }
+
+/* === SUCCESS STATE === */
+.success-panel {
+  background: var(--s-done-bg); border: 1px solid var(--s-done-bord);
+  border-radius: var(--r-md); padding: 28px; text-align: center;
+}
+.success-icon {
+  width: 60px; height: 60px; background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px; color: var(--s-done-text);
+}
+.success-icon svg { width: 30px; height: 30px; }
+.success-title { font-size: 18px; font-weight: 700; color: var(--s-done-text); margin-bottom: 7px; }
+.success-sub { font-size: 14px; color: var(--s-done-text); opacity: .8; margin-bottom: 16px; }
+.proto-display {
+  background: white; border: 1px solid var(--s-done-bord); border-radius: var(--r-sm);
+  padding: 12px 20px; display: inline-block;
+}
+.proto-lbl { font-size: 11px; color: var(--s-done-text); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+.proto-num-big { font-size: 26px; font-weight: 700; font-family: 'Courier New', monospace; letter-spacing: 2px; color: var(--text-primary); }
+
+/* Bottom dpo row on forms */
+.form-dpo-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px; border: 1px solid var(--border);
+  border-radius: var(--r-md); background: var(--bg-white); margin-top: 20px;
+  cursor: pointer; transition: background .15s;
+}
+.form-dpo-link:hover { background: var(--bg-light); }
+.form-dpo-left { display: flex; align-items: center; gap: 14px; }
+.form-dpo-left svg { width: 22px; height: 22px; color: var(--red); }
+.form-dpo-title { font-size: 14px; font-weight: 600; }
+.form-dpo-email { font-size: 13px; color: var(--red); margin-top: 2px; }
+.form-dpo-arr svg { width: 18px; height: 18px; color: var(--text-muted); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .two-col { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: repeat(2, 1fr); }
+  .guarantee-strip { grid-template-columns: repeat(2, 1fr); }
+  .data-fields { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .main-header, .top-bar, .content-area, .page-hero, .breadcrumb, .faq-hero, .faq-tabs, .site-footer { padding-left: 16px; padding-right: 16px; }
+  .page-hero { flex-direction: column; gap: 14px; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+  .feature-grid-2col { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="top-bar">
+    <a href="homepage-renner.html" class="top-bar-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> IR PARA A LOJA VIRTUAL <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="11" height="11"><polyline points="9 18 15 12 9 6"/></svg></a>
+    <a href="mailto:privacidade_de_dados@lojasrenner.com.br" class="top-bar-link">ENTRAR EM CONTATO <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </div>
+  <header class="main-header">
+    <a href="dashboard.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 22 22" fill="none"><path d="M4 18V5h7c1.8 0 3.2.5 4.2 1.5C16.4 7.5 17 8.9 17 10.6c0 1.2-.3 2.2-.9 3.1l2.9 4.3h-3.8L13 14.6c-.3.1-.7.1-1 .1H7.2V18H4zm3.2-5.8h3.7c.8 0 1.5-.3 2-.8.5-.5.7-1.2.7-2s-.2-1.5-.7-2c-.5-.5-1.2-.8-2-.8H7.2v5.6z" fill="white"/></svg></div>
+      <span class="logo-wordmark">RENNER</span>
+    </a>
+    <div class="header-user">
+      <div class="user-greeting"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Olá, <strong>João Marcelo Pordeus de Queiroz</strong></div>
+      <div class="h-divider"></div>
+      <a href="index.html" class="btn-logout"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sair</a>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="page-hero-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </div>
+    <div>
+      <div class="page-hero-title">Consultar Petições</div>
+      <div class="page-hero-sub">Acompanhe o andamento das suas petições abertas, em andamento e concluídas.<br>Aqui você tem mais transparência e controle do seu processo.</div>
+    </div>
+  </div>
+  <nav class="breadcrumb">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    <a href="dashboard.html">Central de Privacidade</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-cur">Consultar Petições</span>
+  </nav>
+  <main class="main-content">
+    <div class="content-area">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">5</div>
+            <div class="stat-label">Abertas</div>
+            <div class="stat-sub">Aguardando atendimento</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-label">Em andamento</div>
+            <div class="stat-sub">Em análise</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">23</div>
+            <div class="stat-label">Finalizadas</div>
+            <div class="stat-sub">Concluídas</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding-bottom:0;">
+          <div class="filters-bar">
+            <div class="search-wrap">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="search-inp" type="text" placeholder="Buscar por protocolo ou assunto" oninput="filterTable(this.value)" />
+            </div>
+            <select class="filter-sel" id="filter-period" onchange="filterTable()">
+              <option value="">Últimos 6 meses</option>
+              <option>Últimos 3 meses</option>
+              <option>Último ano</option>
+              <option>Todos</option>
+            </select>
+            <select class="filter-sel" id="filter-status" onchange="filterTable()">
+              <option value="">Todos os status</option>
+              <option>Aguardando atendimento</option>
+              <option>Em andamento</option>
+              <option>Finalizado</option>
+              <option>Indeferida</option>
+              <option>Prazo excedido</option>
+            </select>
+            <button class="btn btn-outline-red btn-sm" onclick="filterTable()">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              Atualizar
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="peticoes-table">
+            <thead>
+              <tr>
+                <th>Nº Protocolo</th>
+                <th>Tipo</th>
+                <th class="sortable">Assunto</th>
+                <th class="sortable">Data de abertura ↓</th>
+                <th>Previsão</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="proto-num">16849013</span></td>
+                <td>Solicitação</td>
+                <td>Extrato de Dados Pessoais</td>
+                <td>08/05/2026 &nbsp;09:38</td>
+                <td>23/05/2026</td>
+                <td><span class="badge badge-wait"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Aguardando atendimento</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                  <button class="btn btn-secondary btn-sm" onclick="cancelPeticao(this)">Cancelar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">16148380</span></td>
+                <td>Solicitação</td>
+                <td>Extrato de Dados Pessoais</td>
+                <td>16/04/2026 &nbsp;19:40</td>
+                <td>01/05/2026</td>
+                <td><span class="badge badge-prog"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>Em andamento</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                  <button class="btn btn-secondary btn-sm" onclick="cancelPeticao(this)">Cancelar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15920477</span></td>
+                <td>Reclamação</td>
+                <td>Segurança da Informação</td>
+                <td>03/04/2026 &nbsp;11:15</td>
+                <td>18/04/2026</td>
+                <td><span class="badge badge-prog"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>Em andamento</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                  <button class="btn btn-secondary btn-sm" onclick="cancelPeticao(this)">Cancelar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15632711</span></td>
+                <td>Solicitação</td>
+                <td>Correção de Dados Pessoais</td>
+                <td>20/03/2026 &nbsp;16:02</td>
+                <td>05/04/2026</td>
+                <td><span class="badge badge-done"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Finalizado</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15098266</span></td>
+                <td>Solicitação</td>
+                <td>Revogação de Consentimento</td>
+                <td>10/03/2026 &nbsp;08:47</td>
+                <td>24/03/2026</td>
+                <td><span class="badge badge-done"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Finalizado</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">14866729</span></td>
+                <td>Reclamação</td>
+                <td>Compartilhamento de Dados</td>
+                <td>01/02/2026 &nbsp;14:21</td>
+                <td>15/02/2026</td>
+                <td><span class="badge badge-wait"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Aguardando atendimento</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                  <button class="btn btn-secondary btn-sm" onclick="cancelPeticao(this)">Cancelar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15973743</span></td>
+                <td>Solicitação</td>
+                <td>Validação de Dados</td>
+                <td>11/04/2026 &nbsp;17:40</td>
+                <td>26/04/2026</td>
+                <td><span class="badge badge-done"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Finalizado</span></td>
+                <td class="table-actions">
+                  <a href="peticao-detalhe.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15841022</span></td>
+                <td>Solicitação</td>
+                <td>Exclusão Total de Dados</td>
+                <td>02/04/2026 &nbsp;14:22</td>
+                <td>17/04/2026</td>
+                <td><span class="badge" style="background:#fff0f1;color:#9b1c1c;border:1px solid #fca5a5;"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Indeferida</span></td>
+                <td class="table-actions">
+                  <a href="peticao-indeferida.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="proto-num">15720088</span></td>
+                <td>Solicitação</td>
+                <td>Portabilidade dos Dados</td>
+                <td>05/03/2026 &nbsp;10:14</td>
+                <td style="color:#f97316; font-weight:600;">26/03/2026 ⚠</td>
+                <td><span class="badge" style="background:#fff7ed;color:#9a3412;border:1px solid #f97316;"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Prazo excedido</span></td>
+                <td class="table-actions">
+                  <a href="peticao-prazo-excedido.html" class="btn btn-outline-red btn-sm">Ver detalhes <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+              <tr style="background:#f0f9ff;">
+                <td><span class="proto-num">16003714</span></td>
+                <td>Solicitação</td>
+                <td>Correção de Dados Pessoais</td>
+                <td>15/04/2026 &nbsp;09:30</td>
+                <td>30/04/2026</td>
+                <td><span class="badge badge-prog"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="3"/></svg>Docs solicitados</span></td>
+                <td class="table-actions">
+                  <a href="peticao-info-adicional.html" class="btn btn-primary btn-sm">Enviar docs <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-body" style="padding-top:0;">
+          <div class="pagination">
+            <span>Mostrando 1 a 7 de 36 petições</span>
+            <div class="pagination-pages">
+              <button class="pg-btn disabled">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="pg-btn active">1</button>
+              <button class="pg-btn">2</button>
+              <button class="pg-btn">3</button>
+              <button class="pg-btn">4</button>
+              <button class="pg-btn">5</button>
+              <span style="padding:0 4px; color:var(--text-muted);">…</span>
+              <button class="pg-btn">6</button>
+              <button class="pg-btn">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary);">
+              Itens por página
+              <select class="filter-sel" style="height:32px; font-size:13px;">
+                <option>10</option>
+                <option>20</option>
+                <option>50</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px; background:var(--bg-white); border:1px solid var(--border); border-radius:var(--r-md); padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+        <div>
+          <div style="font-size:15px; font-weight:600; margin-bottom:3px;">Precisa abrir uma nova solicitação?</div>
+          <div style="font-size:13px; color:var(--text-secondary);">Acesse a seção de Demais Petições para exercer qualquer um dos seus 9 direitos previstos na LGPD.</div>
+        </div>
+        <a href="demais-peticoes.html" class="btn btn-primary" style="white-space:nowrap;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nova solicitação
+        </a>
+      </div>
+    </div>
+  </main>
+  <div id="cancel-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:300; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:var(--r-lg); padding:32px; max-width:420px; width:90%; box-shadow:var(--shadow-lg);">
+      <div style="font-size:18px; font-weight:700; margin-bottom:10px;">Cancelar solicitação?</div>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:22px; line-height:1.6;">Esta ação cancelará sua solicitação e não poderá ser desfeita. Você poderá abrir uma nova solicitação a qualquer momento.</p>
+      <div style="display:flex; gap:12px;">
+        <button class="btn btn-primary" onclick="confirmCancel()">Sim, cancelar</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Manter solicitação</button>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">Renner S.A. &nbsp;|&nbsp; Todos os direitos reservados &nbsp;|&nbsp; <a href="#">Política de Privacidade</a></footer>
+</div>
+<script>
+let rowToCancel = null;
+function cancelPeticao(btn) {
+  rowToCancel = btn.closest('tr');
+  const modal = document.getElementById('cancel-modal');
+  modal.style.display = 'flex';
+}
+function confirmCancel() {
+  if (rowToCancel) rowToCancel.remove();
+  closeModal();
+}
+function closeModal() {
+  document.getElementById('cancel-modal').style.display = 'none';
+  rowToCancel = null;
+}
+function filterTable(val) {
+  const rows = document.querySelectorAll('#peticoes-table tbody tr');
+  const search = (typeof val === 'string' ? val : document.querySelector('.search-inp').value).toLowerCase();
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(search) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
+
